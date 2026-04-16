@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Japan Trip Itinerary, 11 to 18 May</title>
+  <style>
+    :root {
+      --color-background-primary: #ffffff;
+      --color-background-secondary: #f4f4f5;
+      --color-text-primary: #18181b;
+      --color-text-secondary: #52525b;
+      --color-text-tertiary: #a1a1aa;
+      --color-border-secondary: #d4d4d8;
+      --color-border-tertiary: #e4e4e7;
+      --border-radius-md: 8px;
+      --border-radius-lg: 12px;
+    }
+
+    [data-theme="dark"] {
+      --color-background-primary: #121212;
+      --color-background-secondary: #27272a;
+      --color-text-primary: #f4f4f5;
+      --color-text-secondary: #a1a1aa;
+      --color-text-tertiary: #71717a;
+      --color-border-secondary: #52525b;
+      --color-border-tertiary: #3f3f46;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--color-background-primary);
+      color: var(--color-text-primary);
+      transition: background-color 0.2s, color 0.2s;
+      padding: 1rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0
+    }
+
+    .wrap {
+      max-width: 600px;
+      margin: 0 auto;
+      padding-bottom: 2rem;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .title {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .theme-toggle {
+      background: var(--color-background-secondary);
+      color: var(--color-text-primary);
+      border: 1px solid var(--color-border-tertiary);
+      padding: 6px 12px;
+      border-radius: var(--border-radius-md);
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem
+    }
+
+    .btn {
+      flex: 1 1 calc(25% - 6px);
+      min-width: 60px;
+      padding: 8px 10px;
+      border-radius: var(--border-radius-md);
+      border: 1px solid var(--color-border-tertiary);
+      background: var(--color-background-primary);
+      cursor: pointer;
+      font-size: 12px;
+      color: var(--color-text-secondary);
+      line-height: 1.4;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .btn.on {
+      background: var(--color-background-secondary);
+      color: var(--color-text-primary);
+      border-color: var(--color-border-secondary);
+      font-weight: 600
+    }
+
+    .panel {
+      display: none
+    }
+
+    .panel.on {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(5px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .dhead {
+      margin-bottom: 1.2rem
+    }
+
+    .dlabel {
+      font-size: 12px;
+      color: var(--color-text-tertiary);
+      letter-spacing: 0.04em;
+      margin-bottom: 3px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .dtitle {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin-bottom: 4px
+    }
+
+    .dsub {
+      font-size: 14px;
+      color: var(--color-text-secondary);
+      margin-bottom: 10px
+    }
+
+    .dnote {
+      padding: 10px 14px;
+      background: var(--color-background-secondary);
+      border-left: 3px solid var(--color-border-secondary);
+      border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0;
+      font-size: 13px;
+      color: var(--color-text-secondary);
+      line-height: 1.55
+    }
+
+    .tl {
+      position: relative;
+      padding-left: 28px;
+      margin-top: 1.5rem
+    }
+
+    .tl::before {
+      content: '';
+      position: absolute;
+      left: 8px;
+      top: 4px;
+      bottom: 0;
+      width: 2px;
+      background: var(--color-border-tertiary);
+      border-radius: 999px;
+    }
+
+    .stop {
+      position: relative;
+      margin-bottom: 14px
+    }
+
+    .dot {
+      position: absolute;
+      left: -24px;
+      top: 13px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      z-index: 2;
+      border: 2px solid var(--color-background-primary);
+      background: currentColor;
+    }
+
+    .card {
+      background: var(--color-background-primary);
+      border: 1px solid var(--color-border-tertiary);
+      border-radius: var(--border-radius-lg);
+      padding: 12px 14px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .smeta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap
+    }
+
+    .stime {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      min-width: 40px;
+      font-variant-numeric: tabular-nums
+    }
+
+    .stag {
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .sname {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin-bottom: 4px
+    }
+
+    .stip {
+      font-size: 13.5px;
+      color: var(--color-text-secondary);
+      line-height: 1.5
+    }
+
+    /* Activity Categories */
+    .tf {
+      background: #FAECE7;
+      color: #712B13
+    }
+
+    .df {
+      color: #D85A30
+    }
+
+    .tt {
+      background: #E6F1FB;
+      color: #0C447C
+    }
+
+    .dt {
+      color: #378ADD
+    }
+
+    .th {
+      background: #E1F5EE;
+      color: #085041
+    }
+
+    .dh {
+      color: #1D9E75
+    }
+
+    .ts {
+      background: #FAEEDA;
+      color: #633806
+    }
+
+    .ds {
+      color: #BA7517
+    }
+
+    .tv {
+      background: #EEEDFE;
+      color: #3C3489
+    }
+
+    .dv {
+      color: #7F77DD
+    }
+
+    .to {
+      background: #F1EFE8;
+      color: #444441
+    }
+
+    .do {
+      color: #888780
+    }
+
+    [data-theme="dark"] .tf {
+      background: #3a180b;
+      color: #f5c4b3
+    }
+
+    [data-theme="dark"] .tt {
+      background: #0b2138;
+      color: #b5d4f4
+    }
+
+    [data-theme="dark"] .th {
+      background: #092a23;
+      color: #9fe1cb
+    }
+
+    [data-theme="dark"] .ts {
+      background: #3d2f16;
+      color: #fac775
+    }
+
+    [data-theme="dark"] .tv {
+      background: #221e42;
+      color: #cecbf6
+    }
+
+    [data-theme="dark"] .to {
+      background: #353535;
+      color: #d3d1c7
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="header">
+      <h2 class="title">Japan Trip</h2>
+      <button class="theme-toggle" id="theme-toggle">🌙 Dark</button>
+    </div>
+    <div class="nav" id="nav"></div>
+    <div id="content"></div>
+  </div>
+
+  <script>
+    // Theme Toggle Logic
+    const toggleBtn = document.getElementById('theme-toggle');
+    const currentTheme = localStorage.getItem('theme');
+    if (currentTheme) {
+      document.documentElement.setAttribute('data-theme', currentTheme);
+      if (currentTheme === 'dark') toggleBtn.innerText = '☀️ Light';
+    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      toggleBtn.innerText = '☀️ Light';
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      let theme = document.documentElement.getAttribute('data-theme');
+      let newTheme = theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      toggleBtn.innerText = newTheme === 'dark' ? '☀️ Light' : '🌙 Dark';
+    });
+
+    // Itinerary Data
+    const cfg = {
+      f: { l: "food", t: "tf", d: "df" },
+      t: { l: "transit", t: "tt", d: "dt" },
+      h: { l: "hotel", t: "th", d: "dh" },
+      s: { l: "shop", t: "ts", d: "ds" },
+      v: { l: "sightseeing", t: "tv", d: "dv" },
+      o: { l: "optional", t: "to", d: "do" }
+    };
+    const days = [
+      {
+        n: 1, date: "11 May · Mon", title: "Touchdown Tokyo", sub: "Narita → Kameido → Ginza",
+        note: "Flight lands ~08:30 JST. Jet lag is real — keep the pace relaxed today.",
+        stops: [
+          ["~08:30", "t", "Narita Airport T2", "Clear immigration. Grab a Suica IC card at the JR counter."],
+          ["~10:00", "t", "Narita Express → Tokyo Station", "Keisei Skyliner to Nippori, then JR Yamanote Line to Akihabara, then JR Sobu Line to Kameido."],
+          ["~11:30", "h", "OneFive Tokyo Kameido", "Check in or drop bags."],
+          ["~12:30", "f", "Tendon Itsuki Ginza", "Seafood tempura — generally Muslim-friendly (no pork). Ask to avoid alcohol-based sauce if concerned."],
+          ["~14:00", "v", "Seiko Museum Ginza", "Free entry. Inside Seiko tower."],
+          ["~15:00", "s", "ON Flagship Ginza", "Japan-exclusive items."],
+          ["~16:30", "s", "New Balance Ginza", "Check Made in Japan series."],
+          ["~18:00", "s", "GU + Uniqlo Ginza", "Budget fashion + essentials."],
+          ["~19:00", "f", "Dinner: Halal Bento / Seafood", "Find seafood or vegetarian options around Tokyo Station or Kameido."],
+        ]
+      },
+
+      {
+        n: 2, date: "12 May · Tue", title: "Shinjuku & Shibuya", sub: "Books, Godzilla & Skyline",
+        note: "Book Shibuya Sky early!",
+        stops: [
+          ["~09:00", "t", "Hotel → Shinjuku", "JR Sobu Line direct."],
+          ["~09:30", "s", "Kinokuniya Shinjuku", "Books, manga, stationery."],
+          ["~10:45", "v", "Godzilla Head · Kabukicho", "Quick photo stop."],
+          ["~11:30", "f", "Lunch: Ayam-Ya Shinjuku", "Halal ramen (chicken-based). Budget-friendly and safe."],
+          ["~13:00", "t", "Shinjuku → Shibuya", "JR Yamanote Line."],
+          ["~14:00", "s", "Salomon Shibuya", "Streetwear + outdoor."],
+          ["~15:30", "s", "Tower Records Shibuya", "9 floors of music."],
+          ["~16:15", "s", "Hands Shibuya", "Lifestyle + souvenirs."],
+          ["~17:30", "v", "Shibuya Sky (sunset)", "Book 17:30 slot."],
+          ["~19:30", "f", "Dinner: Halal Wagyu Ramen Shinjuku-Tei", "Halal-certified wagyu ramen in Shibuya."],
+        ]
+      },
+
+      {
+        n: 3, date: "13 May · Wed", title: "Mt. Fuji & The Lakes", sub: "Kawaguchiko · Yamanaka",
+        note: "Car day — relaxed pace.",
+        stops: [
+          ["~07:30", "t", "Busta Shinjuku", "Bus terminal."],
+          ["~08:00", "t", "Bus → Kawaguchiko", "~2 hours. Pick left side seat for Fuji view."],
+          ["~10:15", "t", "Kawaguchiko Station", "Pickup rental car."],
+          ["~11:30", "v", "Chureito Pagoda", "Iconic Fuji view."],
+          ["~12:30", "v", "Oishi Park", "Lake + flowers."],
+          ["~13:30", "f", "Lunch: Seafood / Veg options", "Choose simple restaurants (avoid meat unless confirmed halal)."],
+          ["~16:00", "v", "Lake Yamanaka", "Sunset spot."],
+          ["~18:30", "h", "Noborisaka Hotel", "Check-in."],
+        ]
+      },
+
+      {
+        n: 4, date: "14 May · Thu", title: "Fuji → Kyoto", sub: "Shinkansen Day",
+        note: "Light evening.",
+        stops: [
+          ["~07:00", "f", "Lawson Kawaguchiko", "Photo stop."],
+          ["~08:00", "t", "Return car", "Toyota rental."],
+          ["~09:00", "t", "Bus → Mishima", "~70 min."],
+          ["~11:10", "t", "Shinkansen → Kyoto", "~55 min."],
+          ["~12:30", "h", "Kyoto Hotel", "Check-in."],
+          ["~14:00", "f", "Nishiki Market", "Focus on seafood, tofu, snacks (avoid meat unless halal)."],
+          ["~18:00", "v", "Fushimi Inari", "Best at evening/night."],
+          ["~20:00", "f", "Dinner: Halal / Seafood near Kyoto Station", "Look for vegetarian/seafood-friendly places."],
+        ]
+      },
+
+      {
+        n: 5, date: "15 May · Fri", title: "Uji + Kyoto Deep", sub: "Matcha & Culture",
+        stops: [
+          ["~08:30", "t", "Kyoto → Uji", "JR Nara Line."],
+          ["~09:00", "s", "Marukyu Koyamaen", "Matcha shopping."],
+          ["~10:00", "v", "Byodo-in Temple", "UNESCO site."],
+          ["~11:15", "f", "Lunch: Nakamura Tokichi", "Matcha-based meals + desserts."],
+          ["~13:00", "t", "Back to Kyoto", "JR."],
+          ["~14:00", "h", "Hotel Elite Kyoto Station", "Check-in."],
+          ["~16:30", "v", "Gion Walk", "Traditional Kyoto streets."],
+          ["~18:00", "f", "Dinner: Halal Ramen Kyoto (Narita-ya Kyoto)", "Halal ramen option in Kyoto."],
+        ]
+      },
+
+      {
+        n: 6, date: "16 May · Sat", title: "Kyoto → Osaka", sub: "Food & Neon",
+        stops: [
+          ["~09:00", "t", "Kyoto → Osaka", "JR Special Rapid (~15 min)."],
+          ["~09:30", "h", "Hopetree Tennoji", "Drop bags."],
+          ["~10:00", "f", "Kuromon Market", "Seafood, fruits, safe snacks."],
+          ["~12:30", "f", "Dotonbori Lunch", "Takoyaki (octopus), avoid meat stalls."],
+          ["~16:30", "v", "Shinsekai", "Retro Osaka."],
+          ["~18:00", "f", "Dinner: Halal Gyudon (Nakau seafood/egg options)", "Safe fast option."],
+          ["~20:00", "v", "Dotonbori Night", "Neon views."],
+        ]
+      },
+
+      {
+        n: 7, date: "17 May · Sun", title: "Osaka → KIX Hotel", sub: "Wagyu & Skyline",
+        stops: [
+          ["~09:30", "v", "Osaka Castle", "Morning walk."],
+          ["~12:00", "f", "A5 Wagyu Yakiniku Osaka Panga", "Main highlight meal (halal wagyu)."],
+          ["~15:00", "v", "Umeda Sky Building", "City view."],
+          ["~18:30", "t", "Osaka → KIX", "Nankai Line."],
+          ["~19:30", "h", "Airport Hotel (Rinku Town)", "Stay near airport."],
+        ]
+      },
+
+      {
+        n: 8, date: "18 May · Mon", title: "Sayonara, Japan", sub: "KIX → Kuala Lumpur",
+        stops: [
+          ["~06:00", "f", "Breakfast", "Hotel / konbini."],
+          ["~07:30", "t", "To KIX", "Short transfer."],
+          ["~10:00", "t", "Flight Home", "✈️"],
+        ]
+      },
+    ];
+    // const days=[
+    //   {n:1,date:"11 May · Sun",title:"Touchdown Tokyo",sub:"Narita → Kameido → Ginza",
+    //   note:"Flight lands ~08:30 JST. Jet lag is real — keep the pace relaxed today.",
+    //   stops:[
+    //     ["~08:30","t","Narita Airport T2","Clear immigration. Grab a Suica IC card at the JR counter — you'll tap it for every train, bus, and konbini."],
+    //     ["~10:00","t","Narita Express → Tokyo Station","N'EX to Tokyo Station (~55 min, ¥3,070), then JR Sobu Line direct to Kameido (~15 min)."],
+    //     ["~11:30","h","OneFive Tokyo Kameido","Check in or drop bags. Freshen up before heading to Ginza."],
+    //     ["~12:30","f","Tendon Itsuki Ginza","Famous crispy tempura don. Expect a short queue — it moves fast and is absolutely worth it."],
+    //     ["~14:00","v","Seiko Museum Ginza","Free entry. Beautiful horology museum inside the Seiko tower. Very Ginza, very satisfying."],
+    //     ["~15:00","s","ON Flagship Ginza","Swiss running brand with a gorgeous multi-level flagship. Look for Japan-exclusive colourways."],
+    //     ["~15:30","s","New Balance Ginza","Check the 574 and 990 series — Japan exclusives you can't get back home."],
+    //     ["~16:15","s","GU + Uniqlo Ginza","Both are huge multi-floor flagships here. Budget 1–1.5hrs combined. GU for trends, Uniqlo for staples."],
+    //     ["~17:45","v","Ginza Six","Added stop — luxury mall a short walk away. Stunning rooftop garden. Worth a browse even without buying."],
+    //     ["~19:00","f","Dinner near Kameido","Try Kameido Gyoza on the way back — it's a local Kameido specialty."],
+    //     ["","o","Flea market note","May 11 is the 2nd Sunday of the month — Oedo Antique Market won't be on (it's 1st & 3rd Sundays). Hanazono Shrine Flea Market in Shinjuku runs every Sunday but it's a detour. Recommend skipping day 1 — your body will thank you."],
+    //   ]},
+    //   {n:2,date:"12 May · Mon",title:"Shinjuku & Shibuya",sub:"Books, Godzilla, Records & the Sky",
+    //   note:"Both areas are very close — easy to walk between. Book Shibuya Sky tickets online before the trip!",
+    //   stops:[
+    //     ["~09:00","t","Hotel → Shinjuku","JR Sobu Line from Kameido to Shinjuku (~25 min, direct)."],
+    //     ["~09:30","s","Kinokuniya Shinjuku","South Building has the best English section. Also great for Japanese design books, manga, stationery."],
+    //     ["~10:45","v","Godzilla Head · Kabukicho","Photo stop at Toho Cinemas rooftop. Check out the dramatic new Kabukicho Tower while here."],
+    //     ["~11:15","v","Omoide Yokocho","Added — tiny smoky yakitori alley outside Shinjuku West Exit. Lunch stop or just soak in the atmosphere."],
+    //     ["~12:00","f","Lunch in Shinjuku","Ichiran Ramen for the solo-booth experience, or grab something light before the afternoon."],
+    //     ["~13:10","t","Shinjuku → Shibuya","JR Yamanote Line (~5 min) or a scenic 20 min walk through Harajuku and Omotesando."],
+    //     ["~13:30","v","Meiji Shrine + Harajuku","Added optional — 30 min peaceful forest walk, then Takeshita Street for chaotic Harajuku energy."],
+    //     ["~14:30","s","Salomon Shibuya","Trail-meets-fashion. Great for brand collab exclusives."],
+    //     ["~15:00","s","Tower Records Shibuya","9 floors of music paradise. Japan-exclusive editions everywhere. Don't rush this."],
+    //     ["~16:15","s","Hands Shibuya","Creative lifestyle store — stationery, tools, gadgets. Easy to lose an hour here."],
+    //     ["~17:30","v","Shibuya Sky (sunset)","⚠ Book in advance at shibuyasky.jp — sunset is ~18:30 in May, grab the 17:30 slot for golden hour. ¥2,500/person."],
+    //     ["~19:30","f","Dinner · Shibuya","Scramble Square basement food hall or Shibuya Stream. Shibuya Crossing lit up at night is right downstairs."],
+    //   ]},
+    //   {n:3,date:"13 May · Tue",title:"Mt. Fuji & The Lakes",sub:"Kawaguchiko · Yamanaka",
+    //   note:"Car day — relaxed pace. May mornings typically give the clearest Fuji visibility.",
+    //   stops:[
+    //     ["~07:30","t","Busta Shinjuku Bus Terminal","4F above Shinjuku Station South Exit. Book Kawaguchiko bus in advance at highway-buses.jp."],
+    //     ["~08:00","t","Highway Bus → Kawaguchiko (~2hrs)","Comfortable bus — on clear days you may spot Fuji from the window en route."],
+    //     ["~10:15","t","Kawaguchiko Station","Store luggage at station if hotel isn't ready, then head to Toyota Rental."],
+    //     ["~10:45","t","Toyota Rent-a-Car Fujikawaguchiko","Collect your car. International driving permit required. Confirm booking a few days before."],
+    //     ["~11:30","v","Chureito Pagoda","Added must-see — the iconic Fuji-with-pagoda photo. 398 steps up, worth every one. Go early before crowds."],
+    //     ["~12:30","v","Oishi Park","North shore of Lake Kawaguchi. Open Fuji views + flower fields. May = start of lavender season."],
+    //     ["~13:30","f","Lunch: Houtou Noodles","Kawaguchiko's regional dish — thick flat noodles in miso pumpkin broth. Try Houtou Fudou."],
+    //     ["~14:45","v","Kogamasao Memorial","Drive around to this scenic viewpoint on the lake circuit."],
+    //     ["~16:00","v","Lake Yamanaka","Largest of the Five Lakes. Great evening light for Fuji reflections. ~20 min drive from Kawaguchiko."],
+    //     ["~17:15","v","Kachi Kachi Ropeway","Added — gondola up Mt. Tenjo for aerial lake and Fuji views. Check closing time (~17:30 in May)."],
+    //     ["~18:30","h","Noborisaka Hotel Check-in","Settle in. If dinner is included ryokan-style, enjoy it. Otherwise explore Kawaguchiko town."],
+    //   ]},
+    //   {n:4,date:"14 May · Wed",title:"Fuji → Kyoto",sub:"Shinkansen Day",
+    //   note:"Morning at Fuji, afternoon in Kyoto. Keep the evening light — you have two full days in Kyoto ahead.",
+    //   stops:[
+    //     ["~07:00","f","Lawson Kawaguchiko","The iconic Fuji-backdrop convenience store. Early morning = fewer tourists = best photo. Don't miss this."],
+    //     ["~08:00","t","Return Rental Car","Return to Toyota Fujikawaguchiko. Allow ~30 min for paperwork."],
+    //     ["~09:00","t","Bus → Mishima (~70 min)","Fujikyu Bus via scenic mountain pass. Book ahead."],
+    //     ["~10:30","f","Mishima Station pit stop","Grab breakfast or coffee. Mishima Skywalk is 10 min away if you want a quick detour."],
+    //     ["~11:10","t","Shinkansen: Mishima → Kyoto","Hikari service, ~55 min (¥6,000–7,500). Reserve seats in advance. Left side of train = Fuji views!"],
+    //     ["~12:30","h","Sakura Terrace Hotel · Check-in","Drop bags and freshen up. In the Fushimi area — convenient for the afternoon."],
+    //     ["~14:00","f","Nishiki Market","Do this first — most stalls close by 18:00. Kyoto's kitchen: pickles, tofu, matcha snacks, dango. Graze your way through."],
+    //     ["~15:30","t","→ Arashiyama","Hankyu Line or bus, ~30 min from central Kyoto."],
+    //     ["~16:00","f","% Arabica Arashiyama","Iconic coffee spot with river and mountain backdrop. Queue expected — sit outside if you can."],
+    //     ["~16:30","v","Bamboo Grove + Tenryu-ji","5 min walk from Arabica. Late afternoon = fewer crowds. Tenryu-ji garden (UNESCO, ¥500) is right next door."],
+    //     ["~18:00","v","Fushimi Inari Taisha","Go at dusk or after dark — lanterns lit, far fewer tourists, genuinely magical. Open 24hrs."],
+    //     ["~20:00","f","Dinner near Fushimi","Mochi Mochi or any nearby spot. Rest well — Uji morning comes early."],
+    //   ]},
+    //   {n:5,date:"15 May · Thu",title:"Uji + Kyoto Deep",sub:"Matcha, Temples & Gion",
+    //   note:"Recommendation: Uji in the morning (20 min from Kyoto Station, very easy), then leisurely Kyoto afternoon. Better than going on 16/5 where you'd be adding a side-trip on an already busy Osaka day.",
+    //   stops:[
+    //     ["~08:30","t","Kyoto → Uji (JR Nara Line)","~20 min, direct from Kyoto Station. Go early to beat tour groups."],
+    //     ["~09:00","s","Marukyu Koyamaen Main Plant","Historic matcha house since 1704. Buy premium matcha direct from the source. Some days offer tea ceremonies — check schedule in advance."],
+    //     ["~10:00","v","Byodo-in Temple","UNESCO World Heritage. The Phoenix Hall is on the ¥10 coin. Stunningly preserved 11th-century temple. ¥700 entry."],
+    //     ["~11:15","f","Lunch: Nakamura Tokichi Uji","160-year-old matcha restaurant. The matcha parfait and uji kintoki shaved ice are legendary. Queue early."],
+    //     ["~12:30","v","Uji Bridge & River Walk","One of Japan's oldest bridges. 15 min stroll along the river before heading back."],
+    //     ["~13:00","t","Uji → Kyoto (JR)","~20 min back to Kyoto Station. Check out of Sakura Terrace, check into Hotel Elite."],
+    //     ["~14:00","h","Hotel Elite Kyoto Station · Check-in","Right at Kyoto Station. Very convenient base. Drop bags and head out."],
+    //     ["~14:45","v","Nijo Castle","UNESCO World Heritage — the shogun's Kyoto palace. 'Nightingale floors' that squeak to detect intruders. ¥1,000."],
+    //     ["~16:30","v","Gion District Walk","Hanamikoji Street — traditional machiya townhouses, ochaya teahouses. Best chance of spotting maiko in the evening."],
+    //     ["~18:00","f","Dinner: Pontocho Alley","Atmospheric narrow alley parallel to Gion. Kaiseki, yakitori, tempura — some spots have riverside terraces."],
+    //     ["~20:00","v","Shirakawa Canal Walk","Added — quieter lantern-lit canal through Gion at night. Weeping willows, stone bridges."],
+    //   ]},
+    //   {n:6,date:"16 May · Fri",title:"Kyoto → Osaka",sub:"Dotonbori & Neon Nights",
+    //   note:"Kyoto to Osaka is just 15 min by JR — incredibly painless. Full day to enjoy Osaka.",
+    //   stops:[
+    //     ["~09:00","t","Check out → Osaka (JR Shinkaisoku)","JR Special Rapid: Kyoto → Osaka ~15 min (¥580). Or Hankyu Kyoto Line (~44 min, ¥430) for a more local feel."],
+    //     ["~09:30","h","Hopetree Tennoji · Check-in","Drop bags or check in early. Tennoji is a great base — close to both Dotonbori and Umeda."],
+    //     ["~10:00","f","Kuromon Ichiba Market","Added — Osaka's famous kitchen market. Fresh seafood, wagyu skewers, tamagoyaki. Eat your way through."],
+    //     ["~11:30","s","Shinsaibashi Shopping Arcade","Covered shopping arcade — local brands, souvenirs, international names. Flows naturally into Dotonbori."],
+    //     ["~12:30","f","Dotonbori (Lunch)","The Glico man, giant crab sign, canal-side chaos. Lunch here — kushikatsu (deep-fried skewers) at Ichifuji is great."],
+    //     ["~15:00","s","Den Den Town","Added optional — Osaka's Akihabara. Electronics, anime, retro games. Worth 1hr if that's your vibe."],
+    //     ["~16:30","v","Shinsekai + Tsutenkaku Tower","Added — retro Osaka neighbourhood with a totally different energy from Dotonbori. Great contrast."],
+    //     ["~18:00","f","Dinner · Dotonbori area","Okonomiyaki, more takoyaki, or sit-down kushikatsu at Daruma restaurant."],
+    //     ["~20:00","v","Dotonbori at Night","Neon reflections on the canal are what photos can't capture. Short walk then rest up."],
+    //   ]},
+    //   {n:7,date:"17 May · Sat",title:"Osaka → KIX Hotel",sub:"Wagyu, Sky Views & Farewell Osaka",
+    //   note:"Flight is 10am tomorrow — check into an airport-adjacent hotel tonight for a stress-free morning.",
+    //   stops:[
+    //     ["~09:30","v","Osaka Castle","Added morning stop — stunning castle with moat and park. Museum inside (¥600). Great from the outside too."],
+    //     ["~11:30","t","→ Umeda / Namba","Subway or a pleasant walk. Umeda is Osaka's north hub."],
+    //     ["~12:00","f","A5 Wagyu Yakiniku Osaka Panga","Your splurge meal. Premium wagyu yakiniku. Book a reservation in advance — Saturday lunch fills up fast."],
+    //     ["~13:45","s","Grand Front Osaka","Added — large lifestyle complex in Umeda. Good for last-minute Japanese brands and Knot watch customisation."],
+    //     ["~15:00","v","Umeda Sky Building","Floating Garden Observatory — two towers linked by a circular sky bridge. Breathtaking 360° views. ¥1,500."],
+    //     ["~17:00","f","Last dinner in Osaka","Grab any final souvenirs + early dinner near Umeda before heading south."],
+    //     ["~18:30","t","Osaka → KIX (Nankai Rapi:t)","Nankai Airport Express from Namba ~34 min (¥1,450). Washington Hotel is at Rinku Town — 1 stop before KIX."],
+    //     ["~19:30","h","Washington Hotel near KIX","Check in. Very close to KIX tomorrow. Rinku Premium Outlets is nearby for a final browse."],
+    //   ]},
+    //   {n:8,date:"18 May · Sun",title:"Sayonara, Japan",sub:"KIX → Kuala Lumpur",
+    //   note:"Flight at 10am — aim to be at the airport by 08:00 for a comfortable check-in, immigration, and duty free run.",
+    //   stops:[
+    //     ["~06:00","f","Hotel breakfast + pack up","Check if breakfast is included. Check out and head to the airport."],
+    //     ["~07:30","t","Hotel → KIX","5–10 min by shuttle or 1 stop on Nankai/JR from Rinku Town."],
+    //     ["~07:45","v","Kansai International Airport","Check in, immigration, tax refund (for all those shopping receipts!), duty free. Be at gate by 09:30."],
+    //     ["~10:00","t","Flight to Kuala Lumpur","Jangan lupa beli matcha Kit Kat dan Shiroi Koibito sebelum boarding!"],
+    //   ]},
+    // ];
+
+    const nav = document.getElementById('nav'), content = document.getElementById('content');
+    days.forEach((d, i) => {
+      const b = document.createElement('button');
+      b.className = 'btn' + (i === 0 ? ' on' : '');
+      b.innerHTML = `D${d.n}<br><span style="font-size:10px;opacity:0.75">${d.date.split('·')[0].trim()}</span>`;
+      b.style.lineHeight = '1.2';
+      b.onclick = () => {
+        document.querySelectorAll('.btn').forEach(x => x.classList.remove('on'));
+        document.querySelectorAll('.panel').forEach(x => x.classList.remove('on'));
+        b.classList.add('on');
+        document.getElementById('p' + d.n).classList.add('on');
+      };
+      nav.appendChild(b);
+
+      const stops = d.stops.map(([time, type, name, tip]) => {
+        const c = cfg[type];
+        return `<div class="stop">
+      <div class="dot ${c.d}"></div>
+      <div class="card">
+        <div class="smeta">
+          <span class="stime">${time}</span>
+          <span class="stag ${c.t}">${c.l}</span>
+        </div>
+        <div class="sname">${name}</div>
+        <div class="stip">${tip}</div>
+      </div>
+    </div>`;
+      }).join('');
+
+      const p = document.createElement('div');
+      p.className = 'panel' + (i === 0 ? ' on' : '');
+      p.id = 'p' + d.n;
+      p.innerHTML = `<div class="dhead">
+    <div class="dlabel">Day ${d.n} · ${d.date}</div>
+    <div class="dtitle">${d.title}</div>
+    <div class="dsub">${d.sub}</div>
+    <div class="dnote">${d.note}</div>
+  </div><div class="tl">${stops}</div>`;
+      content.appendChild(p);
+    });
+  </script>
+</body>
+
+</html>
